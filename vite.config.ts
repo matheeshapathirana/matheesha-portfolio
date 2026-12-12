@@ -3,15 +3,35 @@
   import react from '@vitejs/plugin-react-swc';
   import path from 'path';
 
+  const contentSecurityPolicy = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "style-src-attr 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self' https://api.web3forms.com",
+    // web3forms.com is where a form posted without JavaScript is redirected.
+    "form-action https://api.web3forms.com https://web3forms.com",
+    "object-src 'none'",
+    "base-uri 'none'",
+  ].join('; ');
+
   export default defineConfig({
     base: "/",
-    plugins: [react()],
+    plugins: [react(), {
+      name: 'content-security-policy',
+      apply: 'build',
+      transformIndexHtml: html => html.replace(
+        '<meta charset="UTF-8" />',
+        `$&\n  <meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy}" />`,
+      ),
+    }],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
       alias: {
         'vaul@1.1.2': 'vaul',
         'sonner@2.0.3': 'sonner',
-        'recharts@2.15.2': 'recharts',
         'react-resizable-panels@2.1.7': 'react-resizable-panels',
         'react-hook-form@7.55.0': 'react-hook-form',
         'react-day-picker@8.10.1': 'react-day-picker',

@@ -75,7 +75,6 @@ function ContactForm() {
     if (sending) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    data.append("access_key", "8c5c51b8-c5ed-4046-8c61-604f75ef6e66");
     setSending(true);
     setResult("");
     try {
@@ -89,7 +88,9 @@ function ContactForm() {
       setSending(false);
     }
   }
-  return <form onSubmit={submit} data-reveal="group" aria-label="Contact Matheesha">
+  // method and action keep the message out of the URL when the script has not loaded.
+  return <form method="post" action="https://api.web3forms.com/submit" onSubmit={submit} data-reveal="group" aria-label="Contact Matheesha">
+    <input type="hidden" name="access_key" value="8c5c51b8-c5ed-4046-8c61-604f75ef6e66" />
     <input name="name" autoComplete="name" aria-label="Your name" placeholder="Your name" required />
     <input name="email" type="email" autoComplete="email" aria-label="Email" placeholder="Email" required />
     <textarea name="message" aria-label="How can I help?" placeholder="How can I help?" required />
