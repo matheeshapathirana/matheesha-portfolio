@@ -1,10 +1,10 @@
-import gatekeeper from "../projects/the-gatekeeper/05-inbox.png";
-import tunnels from "../projects/cloudflared-tunnel-gui/tunnels.png";
-import settings from "../projects/cloudflared-tunnel-gui/settings.png";
-import sealpost from "../projects/sealpost/04-share-page.png";
-import linkbit from "../projects/linkbit/01-dashboard.png";
+import gatekeeper from "../projects/the-gatekeeper/05-inbox.webp";
+import tunnels from "../projects/cloudflared-tunnel-gui/tunnels.webp";
+import settings from "../projects/cloudflared-tunnel-gui/settings.webp";
+import sealpost from "../projects/sealpost/04-share-page.webp";
+import linkbit from "../projects/linkbit/01-dashboard.webp";
 import ukas from "../projects/thisara-ukas/1795166571020.jpg";
-import flixer from "../projects/flixer/thumbnail.png";
+import flixer from "../projects/flixer/thumbnail.webp";
 import track from "../projects/track-n-go/1795166872160.jpg";
 import deskshop from "../projects/deskshop/1795156151224.jpg";
 

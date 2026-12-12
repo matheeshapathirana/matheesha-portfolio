@@ -99,7 +99,7 @@ function ContactForm() {
 }
 
 function usePageMotion() {
-  const [reduced, setReduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [reduced, setReduced] = useState(() => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(preference.matches);
@@ -161,8 +161,8 @@ export default function App() {
       <section className="hero wrap" id="hero-section">
         <p className="eyebrow"><img src={dot} alt="" />Software Engineer Intern — Sala Enterprises · Colombo</p>
         <div className="hero-row">
-          <h1 aria-label="Matheesha Pathirana."><span className="name-line"><Letters text="Matheesha" /></span><em className="name-line"><Letters text="Pathirana." /></em></h1>
-          <img className="portrait" src={portrait} alt="Matheesha Pathirana" width="920" height="999" fetchPriority="high" />
+          <h1 aria-label="Matheesha Pathirana."><span className="name-line"><Letters text="Matheesha" /></span>{" "}<em className="name-line"><Letters text="Pathirana." /></em></h1>
+          <img className="portrait" src={portrait} alt="Matheesha Pathirana" width="920" height="999" {...{ fetchpriority: "high" }} />
         </div>
         <div className="hero-rule" />
         <div className="intro"><p>Software engineering student and intern, building back-end systems, APIs and the products that sit on top of them.</p><a href="#about" className="scroll-cue">Scroll ↓</a></div>
@@ -208,7 +208,7 @@ export default function App() {
             <div><dt>Elsewhere</dt><dd><a href={socials.GitHub}>GitHub ↗</a><br /><a href={socials.LinkedIn}>LinkedIn ↗</a></dd></div>
           </dl>
         </div><ContactForm /></div>
-        <footer><p>© {new Date().getFullYear()} Matheesha Pathirana</p>
+        <footer><p suppressHydrationWarning>© {new Date().getFullYear()} Matheesha Pathirana</p>
           <nav aria-label="Social profiles">{Object.entries(socials).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noreferrer">{name}</a>)}</nav>
           <a href="#top">Back to top ↑</a>
         </footer>
